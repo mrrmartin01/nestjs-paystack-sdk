@@ -1,0 +1,72 @@
+{
+  "name": "@mrrmartin01/nestjs-paystack",
+  "version": "0.1.0",
+  "description": "Native NestJS integration for the Paystack SDK",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -b tsconfig.json",
+    "typecheck": "tsc -b tsconfig.json --pretty",
+    "clean": "tsc -b tsconfig.json --clean"
+  },
+  "engines": {
+    "node": ">=20",
+    "bun": ">=1.1"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "paystack",
+    "nestjs",
+    "payments",
+    "sdk",
+    "typescript"
+  ],
+  "author": "mrrmartin01",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mrrmartin01/nestjs-paystack-sdk.git",
+    "directory": "packages/nestjs"
+  },
+  "bugs": {
+    "url": "https://github.com/mrrmartin01/nestjs-paystack-sdk/issues"
+  },
+  "homepage": "https://github.com/mrrmartin01/nestjs-paystack-sdk#readme",
+  "dependencies": {
+    "@mrrmartin01/paystack-core": "workspace:*"
+  },
+  "peerDependencies": {
+    "@nestjs/common": ">=10.0.0",
+    "@nestjs/core": ">=10.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@nestjs/common": {
+      "optional": false
+    },
+    "@nestjs/core": {
+      "optional": false
+    }
+  },
+  "devDependencies": {
+    "@nestjs/common": "^11.1.9",
+    "@nestjs/core": "^11.1.9",
+    "@nestjs/testing": "^11.1.9",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "typescript": "^5.9.3"
+  }
+}

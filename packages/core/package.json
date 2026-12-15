@@ -1,0 +1,61 @@
+{
+  "name": "@mrrmartin01/paystack-core",
+  "version": "0.1.0",
+  "description": "Independent Paystack REST API SDK for Node.js and Bun",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -b tsconfig.json",
+    "typecheck": "tsc -b tsconfig.json --pretty",
+    "clean": "tsc -b tsconfig.json --clean"
+  },
+  "engines": {
+    "node": ">=20",
+    "bun": ">=1.1"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "axios": "^1.0.0"
+  },
+  "peerDependenciesMeta": {
+    "axios": {
+      "optional": true
+    }
+  },
+  "keywords": [
+    "paystack",
+    "payments",
+    "sdk",
+    "typescript",
+    "nodejs",
+    "bun"
+  ],
+  "author": "mrrmartin01",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mrrmartin01/nestjs-paystack-sdk.git",
+    "directory": "packages/core"
+  },
+  "bugs": {
+    "url": "https://github.com/mrrmartin01/nestjs-paystack-sdk/issues"
+  },
+  "homepage": "https://github.com/mrrmartin01/nestjs-paystack-sdk#readme",
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

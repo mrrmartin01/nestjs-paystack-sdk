@@ -1,0 +1,46 @@
+{
+  "name": "nestjs-paystack-sdk",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Native Paystack SDK for NestJS — monorepo for @mrrmartin01/paystack-core and @mrrmartin01/nestjs-paystack",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "examples/*"
+  ],
+  "scripts": {
+    "build": "tsc -b tsconfig.build.json",
+    "build:core": "tsc -b packages/core",
+    "build:nestjs": "tsc -b packages/nestjs",
+    "clean": "tsc -b tsconfig.build.json --clean",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc -b tsconfig.build.json --pretty",
+    "examples:typecheck": "bun run --filter \"@examples/*\" typecheck",
+    "verify:exports": "node scripts/verify-exports.mjs",
+    "verify:clean-install": "node scripts/clean-install-check.mjs",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "engines": {
+    "node": ">=20",
+    "bun": ">=1.1"
+  },
+  "packageManager": "bun@1.3.14",
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@types/node": "^22.19.1",
+    "eslint": "^9.39.1",
+    "eslint-config-prettier": "^10.1.8",
+    "prettier": "^3.6.2",
+    "reflect-metadata": "^0.2.2",
+    "@vitest/coverage-v8": "^3.2.4",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.46.4",
+    "vitest": "^3.2.4"
+  },
+  "license": "MIT"
+}

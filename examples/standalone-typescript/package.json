@@ -1,0 +1,16 @@
+{
+  "name": "@examples/standalone-typescript",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "bun run src/main.ts"
+  },
+  "dependencies": {
+    "@mrrmartin01/paystack-core": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

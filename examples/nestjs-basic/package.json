@@ -1,0 +1,22 @@
+{
+  "name": "@examples/nestjs-basic",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "bun run src/main.ts"
+  },
+  "dependencies": {
+    "@mrrmartin01/nestjs-paystack": "workspace:*",
+    "@mrrmartin01/paystack-core": "workspace:*",
+    "@nestjs/common": "^11.1.9",
+    "@nestjs/core": "^11.1.9",
+    "@nestjs/platform-express": "^11.1.9",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}
