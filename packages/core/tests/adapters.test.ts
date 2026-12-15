@@ -108,4 +108,38 @@ describe('AxiosAdapter', () => {
       adapter.request({ method: 'GET', url: 'https://api.paystack.co/customer' }),
     ).rejects.toBeInstanceOf(PaystackTimeoutError);
   });
+
+  it('does not leak Authorization headers through error.cause', async () => {
+    const secret = 'sk_test_axios_should_not_leak';
+    const client: AxiosCompatibleClient = {
+      async request() {
+        const error = Object.assign(new Error('socket hang up'), {
+          code: 'ECONNRESET',
+          config: {
+            headers: {
+              Authorization: `Bearer ${secret}`,
+            },
+          },
+        });
+        throw error;
+      },
+    };
+
+    const adapter = new AxiosAdapter(client);
+    const rejection = await adapter
+      .request({ method: 'GET', url: 'https://api.paystack.co/customer' })
+      .then(
+        () => null,
+        (error: unknown) => error,
+      );
+
+    expect(rejection).toBeInstanceOf(PaystackNetworkError);
+    const serialized = JSON.stringify(rejection, Object.getOwnPropertyNames(rejection as object));
+    expect(serialized).not.toContain(secret);
+    expect(serialized).not.toContain('Authorization');
+    if (rejection instanceof PaystackNetworkError) {
+      expect(rejection.cause).toBeInstanceOf(Error);
+      expect(JSON.stringify(rejection.cause)).not.toContain(secret);
+    }
+  });
 });

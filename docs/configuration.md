@@ -46,3 +46,12 @@ PaystackModule.forRootAsync({
 Also supported: `useClass` and `useExisting` implementing `PaystackOptionsFactory`.
 
 Inject `PaystackService`, or tokens `PAYSTACK_CLIENT` / `PAYSTACK_OPTIONS` / `PAYSTACK_HTTP_ADAPTER`.
+
+### Webhook options (`webhook`)
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `signingSecrets` | `[]` | Current `Paystack-Signature` secrets (`whsec_...`). |
+| `legacySecretKey` | module `secretKey` when legacy enabled | Secret for deprecated `X-Paystack-Signature`. |
+| `enableLegacySignature` | `true` | Set `false` to disable API-key legacy fallback (explicit `legacySecretKey` still works). |
+| `toleranceSeconds` | `300` | Max age for current-scheme timestamps. |

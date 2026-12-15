@@ -31,13 +31,14 @@ Use clear, imperative commit messages focused on why the change exists. Follow S
 
 ## Release workflow
 
-Releases are not automated in Milestone 1. Before publishing:
+Releases are manual. Before publishing:
 
-1. Confirm CI is green.
-2. Update `CHANGELOG.md`.
-3. Verify npm scope permissions for `@mrrmartin01`.
-4. Publish Core first: `npm publish --access public` from `packages/core`.
-5. Publish NestJS after Core is available: `npm publish --access public` from `packages/nestjs`.
-6. Tag the release in Git.
+1. Confirm CI is green (`format:check`, `lint`, `typecheck`, `examples:typecheck`, `test`, `test:coverage`, `build`, `verify:exports`, `verify:clean-install`).
+2. Finalize `CHANGELOG.md` and set the release date under `[0.1.0]` (or the next version).
+3. Confirm NestJS depends on a publishable Core semver (not `workspace:*`).
+4. Verify npm scope permissions for `@mrrmartin01` (`npm whoami`).
+5. Publish Core first: `npm publish --access public` from `packages/core`.
+6. Publish NestJS after Core is on the registry: `npm publish --access public` from `packages/nestjs`.
+7. Tag the release (`v0.1.0`) and create a GitHub Release.
 
 Never commit npm tokens or production Paystack credentials.

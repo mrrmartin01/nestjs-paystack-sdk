@@ -95,16 +95,34 @@ function mapAxiosError(error: unknown): Error {
     return error;
   }
 
+  // Never attach the raw Axios error: `error.config.headers.Authorization` often holds the secret.
+  const cause = sanitizeAxiosCause(error);
+
   if (isAxiosTimeout(error)) {
-    return new PaystackTimeoutError('Request timed out', { cause: error });
+    return new PaystackTimeoutError('Request timed out', { cause });
   }
 
   if (isAbortError(error)) {
-    return new PaystackTimeoutError('Request was aborted', { cause: error });
+    return new PaystackTimeoutError('Request was aborted', { cause });
   }
 
   const message = error instanceof Error ? error.message : 'Network request failed';
-  return new PaystackNetworkError(message, { cause: error });
+  return new PaystackNetworkError(message, { cause });
+}
+
+/**
+ * Keeps timeout/network diagnostics without leaking request headers or bodies.
+ */
+function sanitizeAxiosCause(error: unknown): Error {
+  const message = error instanceof Error ? error.message : 'Network request failed';
+  const sanitized = new Error(message);
+  sanitized.name = error instanceof Error ? error.name : 'Error';
+
+  if (error && typeof error === 'object' && 'code' in error && error.code != null) {
+    Object.assign(sanitized, { code: error.code });
+  }
+
+  return sanitized;
 }
 
 function isAxiosTimeout(error: unknown): boolean {

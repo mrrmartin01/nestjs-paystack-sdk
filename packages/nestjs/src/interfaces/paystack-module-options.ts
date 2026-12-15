@@ -14,9 +14,15 @@ export interface PaystackWebhookModuleOptions {
   signingSecrets?: string[];
   /**
    * Secret used for deprecated `X-Paystack-Signature`.
-   * Defaults to the module `secretKey` when omitted.
+   * When omitted and {@link enableLegacySignature} is not `false`, defaults to the
+   * module API `secretKey`.
    */
   legacySecretKey?: string;
+  /**
+   * When `false`, do not fall back to the module API `secretKey` for legacy HMAC.
+   * Explicit {@link legacySecretKey} is still honored. Defaults to `true`.
+   */
+  enableLegacySignature?: boolean;
   /** Timestamp tolerance in seconds. Defaults to 300. */
   toleranceSeconds?: number;
 }

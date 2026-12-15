@@ -3,7 +3,7 @@
  * Packs both packages and verifies they install + import in a temporary project.
  * Does not publish to npm.
  */
-import { cp, mkdtemp, readFile, rm, writeFile, mkdir } from 'node:fs/promises';
+import { cp, mkdtemp, rm, writeFile, mkdir } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -61,14 +61,7 @@ try {
     filter: (source) => !source.includes('node_modules'),
   });
 
-  const nestPkgPath = join(nestStage, 'package.json');
-  const nestPkg = JSON.parse(await readFile(nestPkgPath, 'utf8'));
-  nestPkg.dependencies = {
-    ...nestPkg.dependencies,
-    '@mrrmartin01/paystack-core': nestPkg.version,
-  };
-  await writeFile(nestPkgPath, `${JSON.stringify(nestPkg, null, 2)}\n`);
-
+  // NestJS depends on a publishable Core semver (`0.1.0`), not `workspace:*`.
   const corePackName = lastPackFilename(
     run('npm', ['pack', '--pack-destination', temp], coreStage),
   );

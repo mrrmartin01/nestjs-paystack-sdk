@@ -96,6 +96,36 @@ describe('NestJS webhook integration', () => {
     await moduleRef.close();
   });
 
+  it('disables API-key legacy fallback when enableLegacySignature is false', async () => {
+    const moduleRef = await Test.createTestingModule({
+      imports: [
+        PaystackModule.forRoot({
+          secretKey: API_KEY,
+          webhook: {
+            signingSecrets: [SECRET],
+            enableLegacySignature: false,
+          },
+        }),
+      ],
+    }).compile();
+
+    const webhooks = moduleRef.get(PaystackWebhookService);
+    const body = JSON.stringify({ event: 'ping', data: {} });
+    const legacy = createHmac('sha512', API_KEY).update(body).digest('hex');
+
+    const result = webhooks.verify({
+      rawBody: body,
+      legacySignature: legacy,
+    });
+
+    expect(result.ok).toBe(false);
+    if (!result.ok) {
+      expect(result.error.webhookCode).toBe('missing_secret');
+    }
+
+    await moduleRef.close();
+  });
+
   it('PaystackWebhookGuard accepts signed raw bodies and rejects invalid ones', async () => {
     const moduleRef = await Test.createTestingModule({
       imports: [

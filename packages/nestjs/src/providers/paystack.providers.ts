@@ -157,14 +157,21 @@ function createVerifier(
   clientOptions: PaystackOptions,
   webhookOptions: PaystackWebhookModuleOptions,
 ): PaystackWebhookVerifier {
+  const enableLegacy = webhookOptions.enableLegacySignature !== false;
+  const legacySecretKey =
+    webhookOptions.legacySecretKey ?? (enableLegacy ? clientOptions.secretKey : undefined);
+
   const verifierOptions: {
     signingSecrets?: string[];
     legacySecretKey?: string;
     toleranceSeconds?: number;
   } = {
     signingSecrets: webhookOptions.signingSecrets ?? [],
-    legacySecretKey: webhookOptions.legacySecretKey ?? clientOptions.secretKey,
   };
+
+  if (legacySecretKey !== undefined) {
+    verifierOptions.legacySecretKey = legacySecretKey;
+  }
 
   if (webhookOptions.toleranceSeconds !== undefined) {
     verifierOptions.toleranceSeconds = webhookOptions.toleranceSeconds;

@@ -47,7 +47,7 @@
   },
   "homepage": "https://github.com/mrrmartin01/nestjs-paystack-sdk#readme",
   "dependencies": {
-    "@mrrmartin01/paystack-core": "workspace:*"
+    "@mrrmartin01/paystack-core": "0.1.0"
   },
   "peerDependencies": {
     "@nestjs/common": ">=10.0.0",

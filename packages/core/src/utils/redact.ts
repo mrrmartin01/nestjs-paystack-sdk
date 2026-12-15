@@ -4,6 +4,17 @@ const SECRET_HEADER_NAMES = new Set([
   'paystack-signature',
 ]);
 
+/** Normalized object keys (lowercase, no `_`/`-`) treated as secret-bearing. */
+const SECRET_OBJECT_KEYS = new Set([
+  'secretkey',
+  'legacysecretkey',
+  'signingsecrets',
+  'authorizationcode',
+  'cvv',
+  'pin',
+  'pan',
+]);
+
 const REDACTED = '[REDACTED]';
 
 /**
@@ -11,6 +22,10 @@ const REDACTED = '[REDACTED]';
  */
 export function isSecretHeaderName(name: string): boolean {
   return SECRET_HEADER_NAMES.has(name.toLowerCase());
+}
+
+function isSecretObjectKey(name: string): boolean {
+  return SECRET_OBJECT_KEYS.has(name.toLowerCase().replace(/[_-]/g, ''));
 }
 
 /**
@@ -62,7 +77,7 @@ export function redactValue(value: unknown, secretKey?: string): unknown {
 
   const result: Record<string, unknown> = {};
   for (const [key, nested] of Object.entries(value as Record<string, unknown>)) {
-    if (isSecretHeaderName(key) || key === 'secretKey') {
+    if (isSecretHeaderName(key) || isSecretObjectKey(key)) {
       result[key] = REDACTED;
       continue;
     }

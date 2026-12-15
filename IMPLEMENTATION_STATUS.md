@@ -44,4 +44,5 @@
 
 - HMAC via `node:crypto` (Node.js 20+ and Bun compatible).
 - Nest webhook secrets configured under `PaystackModule` `webhook` options.
-- Legacy verification defaults to the module API `secretKey` when `legacySecretKey` is omitted.
+- Legacy verification defaults to the module API `secretKey` when `legacySecretKey` is omitted; disable with `webhook.enableLegacySignature: false`.
+- NestJS runtime dependency on Core uses a publishable semver (`0.1.0`), not `workspace:*`.

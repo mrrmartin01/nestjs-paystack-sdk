@@ -9,6 +9,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Nest webhook `enableLegacySignature` opt-out for API-key `X-Paystack-Signature` fallback.
+- Broader error-detail redaction (`signingSecrets`, `legacySecretKey`, `authorization_code`, etc.).
+
+### Fixed
+
+- Axios adapter no longer attaches raw Axios errors as `cause` (prevents `Authorization` header leaks).
+- NestJS package depends on publishable `@mrrmartin01/paystack-core@0.1.0` instead of `workspace:*`.
+
+## [0.1.0] - TBD
+
+### Added
+
 - Examples (`standalone-typescript`, `nestjs-basic`, `nestjs-async-config`, `nestjs-webhooks`), export/clean-install verification scripts, and coverage thresholds in CI.
 - Webhook verification: current `Paystack-Signature`, legacy `X-Paystack-Signature`, Nest guard/decorators.
 - NestJS integration: `PaystackModule.forRoot` / `forRootAsync`, DI tokens, and `PaystackService`.
@@ -23,7 +35,3 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Monorepo foundation with Bun workspaces.
 - Package shells for `@mrrmartin01/paystack-core` and `@mrrmartin01/nestjs-paystack` at `0.1.0`.
 - Strict TypeScript baseline, ESLint, Prettier, Vitest, and GitHub Actions CI.
-
-## [0.1.0] - TBD
-
-Initial development version target. Not yet published.

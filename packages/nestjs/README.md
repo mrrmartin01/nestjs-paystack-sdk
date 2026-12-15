@@ -74,6 +74,8 @@ PaystackModule.forRoot({
   secretKey: process.env.PAYSTACK_SECRET_KEY!,
   webhook: {
     signingSecrets: [process.env.PAYSTACK_WEBHOOK_SECRET!],
+    // Optional: disable deprecated X-Paystack-Signature (API secretKey) fallback
+    // enableLegacySignature: false,
   },
 });
 ```
